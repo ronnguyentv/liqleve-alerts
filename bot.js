@@ -87,6 +87,8 @@ async function run(state, now) {
 }
 
 async function main() {
+  // chưa dán Secrets thì nghỉ, không báo lỗi mỗi 15 phút
+  if (!process.env.DRY && !((process.env.TG_TOKEN || '').trim() && (process.env.TG_CHAT || '').trim())) { console.log('::warning::Chưa có Secrets TG_TOKEN và TG_CHAT, bot chưa chạy.'); return; }
   const now = +process.env.NOW || Date.now();
   let state = {}; try { state = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { /* lần đầu */ }
   const save = () => fs.writeFileSync(FILE, JSON.stringify(state, null, 1) + '\n');
