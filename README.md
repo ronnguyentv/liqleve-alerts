@@ -1,6 +1,6 @@
 # LiqLeve alerts
 
-Bot báo BUY/SELL và TP/SL của BTC, ETH qua Telegram, 15 phút quét một lần. Giá lấy từ Hyperliquid. Bot không đặt lệnh.
+Bot báo BUY/SELL, mốc thanh lý và SL của BTC, ETH qua Telegram, 15 phút quét một lần. Giá lấy từ Hyperliquid. Bot không đặt lệnh.
 
 - Secrets cần có: `TG_TOKEN` (mã bot) và `TG_CHAT` (chat id). Không ghi hai mã này vào file nào trong repo.
 - Tin thử: Actions → alerts → Run workflow.
