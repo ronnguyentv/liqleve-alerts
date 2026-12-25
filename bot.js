@@ -29,8 +29,10 @@ async function candles(coin, iv, n, now) {
 // Lỗi chỉ in mã trạng thái: không bao giờ in địa chỉ có mã bot.
 async function send(text) {
   if (process.env.DRY) { console.log('[thử] ' + text.replace(/\n/g, ' | ')); return; }
-  const tk = (process.env.TG_TOKEN || '').trim(), chat = (process.env.TG_CHAT || '').trim();
-  if (!tk || !chat) throw new Error('Thiếu Secrets TG_TOKEN hoặc TG_CHAT');
+  // dán thừa chữ "bot", dấu ngoặc hay cả đường link vẫn lấy được đúng mã; không bao giờ in mã ra
+  const tk = ((process.env.TG_TOKEN || '').match(/\d{6,}:[\w-]{30,}/) || [])[0], chat = ((process.env.TG_CHAT || '').match(/-?\d{5,}/) || [])[0];
+  if (!tk) throw new Error('TG_TOKEN không đúng dạng số:chữ' + (/\d{6,}:[\w-]{30,}/.test(process.env.TG_CHAT || '') ? ' (mã bot đang nằm ở ô TG_CHAT, hai ô bị đổi chỗ)' : /:/.test(process.env.TG_TOKEN || '') ? ' (phần sau dấu hai chấm bị thiếu)' : ' (không có dấu hai chấm)'));
+  if (!chat) throw new Error('TG_CHAT không có dãy số');
   for (let i = 0; ; i++) {
     let code = 0, why = 'không kết nối được';
     try {
